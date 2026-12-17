@@ -2,8 +2,8 @@
 
 Course: (Artificial Intelligence (AI) for Physical Sciences)  
 羅岳德 (114022534), 陳郁朋 (115593239)
-1. Project Overview
-This project conducts a galaxy morphology classification study on the 10 galaxy morphology classes and 177360,000 galaxy images of the Galaxy10 DECaLS dataset.
+## 1. Project Overview
+This project conducts a galaxy morphology classification study on the 10 galaxy morphology classes and 17736 galaxy images of the Galaxy10 DECaLS dataset.
 We use a Baseline three-layer CNN and a standard DenseNet121 model for galaxy morphology classification, and we also propose an extension model derived from the DenseNet121 architecture for galaxy morphology classification.
 In our extended model architecture, we also extract the feature map from the second-to-last dense_block to perform global pooling together, then concatenate it along the channel dimension with the feature map output by the last dense_block (2048,1,1), and feed it into a fully connected layer to ensure that richer features can be captured.
 Our primary evaluation metric is test accuracy.
