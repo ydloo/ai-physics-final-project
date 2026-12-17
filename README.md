@@ -41,26 +41,36 @@ All scripts fix random seeds (`random`, `numpy`, `torch`, `cudnn`, and `DataLoad
 Step 1: Baseline Simple CNN & EDA
 Generates class distribution and representative sample plots, trains the Baseline CNN (10 epochs), and evaluates on the test set:
 # Baseline CNN
+```bash
 python baseline_cnn.py
+```
 
 Step 2: DenseNet-121 Baseline (Single Seed)
 Applies 3x3 OpenCV morphological opening, training-time augmentations, class-weighted CrossEntropyLoss, and StepLR (30 epochs):
 # DenseNet-121
+```bash
 python densenet121.py
+```
 
 Step 3: DenseNet-121 Extension Model (Single Seed)
 Runs our extension architecture combining the second-to-last and last dense blocks (denseblock3 + denseblock4), and saves learning curves and the test confusion matrix:
 
 # DenseNet-121 Extension Model
+```bash
 python densenet121_extension.py --seed 42 --epochs 30 --batch_size 32
+```
 
 Step 4: Multi-Seed Benchmarks (Mean ± Std)
 To reproduce the multi-seed benchmark table across seeds 42, 123, and 999:
 # Baseline CNN and DenseNet-121
+```bash
 python multi_seed_cnn_and_densenet121.py --seeds 42 123 999
+```
 
 # DenseNet-121 Extension Model
+```bash
 python multi_seed_densenet121_extension.py --seeds 42 123 999
+```
 
 
 
