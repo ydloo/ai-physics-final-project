@@ -1,28 +1,26 @@
-##Group 4 - Galaxy10 DECaLS 星系型態分類：基準 CNN 與 DenseNet-121 與DenseNet-121的延伸模型
+## Group 4 - Galaxy10 DECaLS Galaxy Morphology Classification: Baseline CNN, DenseNet-121, and Extension of DenseNet-121
 
-課程：物理人工智慧（Artificial Intelligence (AI) for Physical Sciences）  
+Course: (Artificial Intelligence (AI) for Physical Sciences)  
 羅岳德 (114022534), 陳郁朋 (115593239)
-
-## 1. 專案簡介
-本專案針對 Galaxy10 DECaLS 資料集的10種星系型態類別、17736萬張星系影像，進行星系型態分類研究。
-我們使用Baseline 三層CNN與標準DenseNet121模型進行星系型態分類，且我們還有提出從DenseNet121架構延伸出的模型進行星系型態分類。
-我們所延伸的模型架構是把倒數第二個dense_block的特徵圖也取出來一起做全域池化，再跟最後一個dense_block輸出的特徵圖在通道維度上做串接(2048,1,1)，再送入全連接層，以確保能捕捉到更豐富的特徵。
-我們的主要評估指標是測試準確率。
-
+1. Project Overview
+This project conducts a galaxy morphology classification study on the 10 galaxy morphology classes and 177360,000 galaxy images of the Galaxy10 DECaLS dataset.
+We use a Baseline three-layer CNN and a standard DenseNet121 model for galaxy morphology classification, and we also propose an extension model derived from the DenseNet121 architecture for galaxy morphology classification.
+In our extended model architecture, we also extract the feature map from the second-to-last dense_block to perform global pooling together, then concatenate it along the channel dimension with the feature map output by the last dense_block (2048,1,1), and feed it into a fully connected layer to ensure that richer features can be captured.
+Our primary evaluation metric is test accuracy.
 
 
-## 2. 專案檔案結構
+
+## 2. Project File Structure
 
 ```text
-├── baseline_cnn.py                      # 包含探索性資料分析（EDA）與單一隨機種子的三層cnn
-├── densenet121.py                       # 單一隨機種子的 DenseNet-121 (含型態前處理與類別權重）
-├── densenet121_extension.py             # 單一隨機種子的 densenet121_extension
-├── multi_seed_cnn_and_densenet121.py    # 多隨機種子測試：比較 Baseline CNN 與 DenseNet-121
-├── multi_seed_densenet121_extension.py  # 多隨機種子測試 : densenet121_extension
-├── requirements.txt                     # Python 套件相依清單
-└── .gitignore                           # 排除 ./data/、./outputs/、*.h5 與 *.pth 等檔案
+├── baseline_cnn.py                      # Includes exploratory data analysis (EDA) and a single-seed 3-layer CNN
+├── densenet121.py                       # Single-seed DenseNet-121 (with morphological preprocessing and class weights)
+├── densenet121_extension.py             # Single-seed densenet121_extension
+├── multi_seed_cnn_and_densenet121.py    # Multi-seed benchmark: compares Baseline CNN and DenseNet-121
+├── multi_seed_densenet121_extension.py  # Multi-seed benchmark: densenet121_extension
+├── requirements.txt                     # Python package dependencies
+└── .gitignore                           # Excludes ./data/, ./outputs/, *.h5, and *.pth files
 ```
-
 
 ## 3.Environment Setup & Reproducibility
 Prerequisites
@@ -72,7 +70,7 @@ python multi_seed_densenet121_extension.py --seeds 42 123 999
 | :--- | :--- | :--- | :--- |
 | Baseline Simple CNN | `[53.61% ± 1.11%]` | `[53.59% ± 0.88%]` | 10 epochs, raw images |
 | DenseNet-121 (Baseline) | `[86.40% ± 0.06%]` | `[85.52% ± 0.52%]` | 30 epochs, morphology + class weights |
-| DenseNet-121 Multi-Scale (Ours) | `[86.83% ± 0.69%]` | `[86.45% ± 0.21%]` | Block 3 + Block 4 `2048-dim` |
+| DenseNet-121 Multi-Scale (Ours) | `[86.83% ± 0.69%]` | `[86.45% ± 0.21%]` | concatenating the second-to-last block and the last block `2048-dim` |
 
 
 ## 6. AI Tool Usage Disclosure
