@@ -22,7 +22,7 @@ Our primary evaluation metric is test accuracy.
 └── .gitignore                           # Excludes ./data/, ./outputs/, *.h5, and *.pth files
 ```
 
-## 3.Environment Setup & Reproducibility
+## 3. Environment Setup & Reproducibility
 Prerequisites
 Python 3.10+
 CUDA-capable GPU recommended (automatically falls back to CPU if unavailable)
