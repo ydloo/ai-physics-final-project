@@ -78,9 +78,9 @@ python multi_seed_densenet121_extension.py --seeds 42 123 999
 ## 5. Summary of Results
 | Model | Val Accuracy (Mean ± Std) | Test Accuracy (Mean ± Std) | Notes |
 | :--- | :--- | :--- | :--- |
-| Baseline Simple CNN | `[53.61% ± 1.11%]` | `[53.59% ± 0.88%]` | 10 epochs, raw images |
-| DenseNet-121 (Baseline) | `[86.40% ± 0.06%]` | `[85.52% ± 0.52%]` | 30 epochs, morphology + class weights |
-| DenseNet-121 Multi-Scale (Ours) | `[86.83% ± 0.69%]` | `[86.45% ± 0.21%]` | concatenating the second-to-last block and the last block `2048-dim` |
+| Baseline Simple CNN | `53.61% ± 1.11%` | `53.59% ± 0.88%` | 10 epochs, raw images |
+| DenseNet-121 (Baseline) | `86.40% ± 0.06%` | `85.52% ± 0.52%` | 30 epochs, morphology + class weights |
+| DenseNet-121 Multi-Scale (Ours) | `86.83% ± 0.69%` | `86.45% ± 0.21%` | concatenating the second-to-last block and the last block `2048-dim` |
 
 
 ## 6. AI Tool Usage Disclosure
